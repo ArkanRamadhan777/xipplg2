@@ -1,0 +1,1076 @@
+/* =========================================================
+   ESEFTWO TAILWIND THEME - Clean Fixed Version
+   ========================================================= */
+
+/* Import font first */
+/* Recommended: preconnect in index.html for best perf:
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+*/
+@import url('https://fonts.googleapis.com/css2?family=Anta&family=Iceland&display=swap');
+
+/* Tailwind Layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hide scrollbar globally */
+::-webkit-scrollbar {
+  display: none;
+}
+
+html {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* =========================================================
+   CSS VARIABLES
+   ========================================================= */
+:root {
+  /* Base Green Palette */
+  --p-primary: #069e2d;
+  --p-primary-rgb: 6,158,45;
+  --p-secondary: #058e3f;
+  --p-secondary-rgb: 5,142,63;
+  --p-accent: #04773b;
+  --p-accent-rgb: 4,119,59;
+  --p-highlight: #036016;
+  --p-highlight-rgb: 3,96,22;
+
+  /* Gradient */
+  --logo-gradient: linear-gradient(135deg, #069e2d 0%, #058e3f 40%, #04773b 80%, #036016 100%);
+
+  /* Text Colors */
+  --text-main: #ffffff;
+  --text-muted: #94a3b8;
+
+  /* Backgrounds */
+  --bg-main: #0a0a0a;
+
+  /* Darker variants for light mode */
+  --p-primary-dark: #058e3f;
+  --p-secondary-dark: #04773b;
+  --p-accent-dark: #036016;
+  --p-highlight-dark: #03440c;
+
+  /* Glass + borders */
+  --bg-glass: rgba(26, 26, 26, 0.6);
+  --bg-glass-hover: rgba(33, 33, 33, 0.8);
+  --border-glow: rgba(6, 158, 45, 0.15);
+  --border-glow-hover: rgba(6, 158, 45, 0.3);
+  --shadow-glow: rgba(6, 158, 45, 0.2);
+}
+
+/* =========================================================
+   LIGHT THEME OVERRIDES
+   ========================================================= */
+:root[data-theme="eseftwo-light"] {
+  --p-primary: var(--p-primary-dark);
+  --p-primary-rgb: 5,142,63;
+  --p-secondary: var(--p-secondary-dark);
+  --p-secondary-rgb: 4,119,59;
+  --p-accent: var(--p-accent-dark);
+  --p-accent-rgb: 3,96,22;
+  --p-highlight: var(--p-highlight-dark);
+
+  /* Soft light background for hero section */
+  --bg-main: #f7fafc;
+  --bg-hero-light: linear-gradient(135deg, #f7fafc 60%, #e3f6ee 100%);
+  --bg-glass: rgba(255, 255, 255, 0.85);
+  --bg-glass-hover: rgba(255, 255, 255, 0.92);
+  --text-main: #222;
+  --text-muted: #64748b;
+
+  --border-glow: rgba(5, 142, 63, 0.12);
+  --border-glow-hover: rgba(5, 142, 63, 0.22);
+  --shadow-glow: rgba(5, 142, 63, 0.18);
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+@layer base {
+  /* Universal browser normalization for cross-browser consistency */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  html, body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    image-rendering: auto;
+  }
+  img, svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    vertical-align: middle;
+  }
+  /* Prevent font swap flash */
+  body {
+    font-family: 'Anta', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    font-size: 1rem;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-display: swap;
+  }
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    /* Use 'Anta' for body text (user choice). Fallback to system fonts. */
+    font-family: 'Anta', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    /* Default text weight and comfortable reading line-height */
+    font-weight: 400;
+    line-height: 1.6;
+    /* Normalize sizing relative to the html base (17px set above) */
+    font-size: 1rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Slightly larger base font for improved readability (user request) */
+    font-size: 16px;
+  }
+
+  /* Headings use Iceland for a display look (primary/display font), body uses Anta as secondary
+     - Provide tuned sizes and weights so headings feel proportional to the slightly larger base font
+     - Use clamp() to make headings responsive while keeping sensible maximums
+  */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Iceland', 'Anta', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: var(--text-main);
+    margin-top: 0;
+    margin-bottom: 0.45rem;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Display / hero title */
+  h1 {
+    font-size: clamp(2.2rem, 5.5vw, 3.6rem); /* ~37px on large screens */
+    font-weight: 700;
+  }
+
+  /* Section titles */
+  h2 {
+    font-size: clamp(1.5rem, 4.0vw, 2.4rem);
+    font-weight: 600;
+  }
+
+  /* Sub-section */
+  h3 {
+    font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+    font-weight: 600;
+  }
+
+  h4 {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  h5, h6 {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  /* Smaller text such as meta/footnotes */
+  small {
+    font-size: 0.9rem;
+    line-height: 1.3;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--p-primary), var(--p-secondary));
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--p-secondary), var(--p-accent));
+  }
+
+  :root[data-theme="eseftwo-light"] ::-webkit-scrollbar-track {
+    background: #f8fafc;
+  }
+
+  :root[data-theme="eseftwo-light"] ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--p-primary), var(--p-secondary));
+  }
+
+  :root[data-theme="eseftwo-light"] ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--p-secondary), var(--p-accent));
+  }
+}
+
+/* =========================================================
+   COMPONENTS
+   ========================================================= */
+@layer components {
+  /* ---------------------------
+     Hero Gradient Background
+  --------------------------- */
+  .hero-gradient {
+    background: var(--bg-main);
+    background-size: 400% 400%;
+    animation: gradient-shift 20s ease infinite;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-gradient::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(var(--p-accent-rgb), 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(var(--p-secondary-rgb), 0.06) 0%, transparent 50%);
+    animation: pulse-slow 10s ease-in-out infinite;
+  }
+
+  :root[data-theme="eseftwo-light"] .hero-gradient {
+    animation: none;
+  }
+
+  /* Utility: explicit class to force Iceland display font when needed */
+  .font-iceland {
+    font-family: 'Iceland', 'Anta', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  :root[data-theme="eseftwo-light"] .hero-gradient::before {
+    background:
+      radial-gradient(circle at 20% 30%, rgba(var(--p-primary-rgb), 0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(var(--p-secondary-rgb), 0.03) 0%, transparent 50%);
+  }
+
+  /* ---------------------------
+     Cards & Glass Effects
+  --------------------------- */
+  .glass-effect {
+    background: var(--bg-glass);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glow);
+    transition: all 0.3s ease;
+  }
+
+  .glass-effect:hover {
+    background: var(--bg-glass-hover);
+    border-color: var(--border-glow-hover);
+    box-shadow: 0 8px 32px rgba(var(--p-primary-rgb), 0.12);
+  }
+
+  .card-hover {
+    @apply transition-all duration-300;
+    position: relative;
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-glow);
+    border-radius: 1rem;
+  }
+
+  .card-hover:hover {
+    background: var(--bg-glass-hover);
+    border-color: var(--border-glow-hover);
+    box-shadow: 0 8px 32px rgba(var(--p-primary-rgb), 0.15);
+    transform: translateY(-4px);
+  }
+
+  .card-animated-bg {
+    background: linear-gradient(135deg,
+      rgba(var(--p-accent-rgb), 0.25) 0%,
+      rgba(var(--p-highlight-rgb), 0.35) 50%,
+      rgba(11, 17, 32, 0.95) 100%);
+    border-radius: 1rem;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(var(--p-primary-rgb), 0.2);
+    transition: all 0.3s ease;
+  }
+
+  .card-animated-bg:hover {
+    border-color: rgba(var(--p-primary-rgb), 0.4);
+  }
+
+  :root[data-theme="eseftwo-light"] .card-animated-bg {
+    background: linear-gradient(135deg,
+      rgba(var(--p-primary-rgb), 0.88) 0%,
+      rgba(var(--p-secondary-rgb), 0.92) 50%,
+      rgba(var(--p-accent-rgb), 0.90) 100%);
+    border: 1px solid rgba(var(--p-primary-rgb), 0.3);
+  }
+
+  /* ---------------------------
+     Buttons
+  --------------------------- */
+  .btn {
+    @apply inline-flex items-center justify-center px-6 py-2.5 rounded-lg font-semibold;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, rgba(var(--p-primary-rgb),1), rgba(var(--p-secondary-rgb),1));
+    color: white;
+    box-shadow: 0 4px 14px rgba(var(--p-primary-rgb), 0.25);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 8px 24px rgba(var(--p-primary-rgb), 0.35);
+  }
+
+  .btn-outline {
+    border: 2px solid var(--border-glow);
+    color: var(--text-main);
+  }
+
+  .btn-outline:hover {
+    background: rgba(var(--p-accent-rgb), 0.1);
+    border-color: var(--p-accent);
+    color: var(--p-accent);
+  }
+
+  /* ---------------------------
+     Animations
+  --------------------------- */
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.8s ease-out;
+  }
+
+  /* ---------------------------
+     Video-accent animated background
+     subtle moving gradients to match splash video colors
+  --------------------------- */
+  .video-accent {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 10% 20%, rgba(var(--p-primary-rgb), 0.10), transparent 12%),
+                radial-gradient(circle at 85% 80%, rgba(var(--p-accent-rgb), 0.08), transparent 18%),
+                linear-gradient(135deg, rgba(var(--p-primary-rgb), 0.02), rgba(var(--p-accent-rgb), 0.02));
+    mix-blend-mode: screen;
+    transform: translateZ(0);
+    will-change: transform, opacity, background-position;
+    animation: video-accent-move 18s linear infinite;
+    opacity: 0.9;
+  }
+
+  @keyframes video-accent-move {
+    0% { background-position: 0% 0%, 100% 100%, 0% 0%; transform: translate3d(0,0,0); }
+    25% { background-position: 10% 5%, 95% 105%, 5% 2%; transform: translate3d(-2px,-1px,0); }
+    50% { background-position: 20% 10%, 90% 110%, 10% 5%; transform: translate3d(0,0,0); }
+    75% { background-position: 15% 8%, 92% 108%, 3% 1%; transform: translate3d(2px,1px,0); }
+    100% { background-position: 0% 0%, 100% 100%, 0% 0%; transform: translate3d(0,0,0); }
+  }
+
+  /* ---------------------------
+     Glitch effect for brand title
+     Uses pseudo-elements (::before/::after) to create RGB split + clip flicker.
+     Respects prefers-reduced-motion and avoids layout-shifting transforms.
+  --------------------------- */
+  .glitch-wrapper { display: inline-block; position: relative; line-height: 1; }
+
+  .glitch {
+    position: relative;
+    display: inline-block;
+    /* keep gradient-text and other typographic classes working */
+  }
+
+  .glitch[data-text]::before,
+  .glitch[data-text]::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* keep inert by default; animations enabled only while .glitch-play is present */
+    animation: none;
+  }
+
+  /* Colored offsets (only active during intro) */
+  .glitch-play .glitch[data-text]::before {
+    left: 2px;
+    text-shadow: -2px 0 rgba(0, 255, 255, 0.95);
+    color: rgba(0, 255, 255, 0.95);
+    clip-path: inset(0 0 60% 0);
+    animation: glitch-anim 1.2s linear 0s 2 alternate-reverse;
+    opacity: 0.98;
+  }
+
+  .glitch-play .glitch[data-text]::after {
+    left: -2px;
+    text-shadow: -2px 0 rgba(255, 0, 255, 0.95);
+    color: rgba(255, 0, 255, 0.95);
+    clip-path: inset(40% 0 0 0);
+    animation: glitch-anim-2 1.6s linear 0s 2 alternate-reverse;
+    opacity: 0.92;
+  }
+
+  @keyframes glitch-anim {
+    0% { transform: translate3d(0,0,0); clip-path: inset(0 0 69% 0); }
+    10% { transform: translate3d(-2px,-1px,0); clip-path: inset(0 0 50% 0); }
+    20% { transform: translate3d(1px,1px,0); clip-path: inset(30% 0 30% 0); }
+    30% { transform: translate3d(-1px,2px,0); clip-path: inset(10% 0 60% 0); }
+    40% { transform: translate3d(0,0,0); clip-path: inset(0 0 69% 0); }
+    100% { transform: translate3d(0,0,0); }
+  }
+
+  @keyframes glitch-anim-2 {
+    0% { transform: translate3d(0,0,0); clip-path: inset(50% 0 0 0); }
+    12% { transform: translate3d(2px,1px,0); clip-path: inset(20% 0 45% 0); }
+    24% { transform: translate3d(-1px,-2px,0); clip-path: inset(40% 0 10% 0); }
+    36% { transform: translate3d(1px,1px,0); clip-path: inset(30% 0 30% 0); }
+    100% { transform: translate3d(0,0,0); }
+  }
+
+  /* small flicker on main layer to add subtle jump */
+  .glitch { animation: none; }
+
+  /* small flicker on main layer to add subtle jump only during intro */
+  .glitch-play .glitch {
+    animation: glitch-flicker 1.8s steps(1) 0s 2;
+  }
+
+  @keyframes glitch-flicker {
+    0%, 50%, 100% { opacity: 1; transform: none; }
+    25% { opacity: 0.98; transform: translateY(-1px); }
+    35% { opacity: 0.99; transform: translateY(0); }
+  }
+
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .glitch[data-text]::before,
+    .glitch[data-text]::after,
+    .glitch { animation: none !important; }
+  }
+
+  /* ---------------------------
+     Futuristic intro: neon + shine + subtle 3D pop
+     - Uses background-clip for gradient text
+     - ::before provides a faint reflection/glow layer
+     - ::after is a single-run shine sweep during intro (.futuristic-play)
+     - A small pop/scale animation gives cinematic feel
+  --------------------------- */
+  .futuristic-wrapper { display: inline-block; perspective: 800px; }
+
+  .futuristic {
+    position: relative;
+    display: inline-block;
+    -webkit-background-clip: text;
+    background-clip: text;
+    /* Fallback solid color for non-supporting browsers and to keep text visible */
+    color: var(--p-primary);
+    /* keep gradient on supported browsers */
+    background-image: linear-gradient(90deg, rgba(120,255,170,1) 0%, rgba(20,230,110,1) 40%, rgba(6,158,45,1) 100%);
+    -webkit-text-fill-color: transparent; /* for Safari/Chrome to show background-clip */
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-shadow:
+      0 2px 0 rgba(0,0,0,0.6),
+      0 10px 30px rgba(6,158,45,0.2),
+      0 4px 18px rgba(6,158,45,0.12);
+    transform-origin: center bottom;
+    will-change: transform, opacity;
+  }
+
+  .futuristic::before {
+    content: attr(data-text);
+    position: absolute;
+    left: 0; top: 0; width: 100%; height: 100%;
+    color: rgba(200,255,230,0.08);
+    filter: blur(6px);
+    transform: translateZ(-1px) scale(1.02);
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+
+  /* Shine layer - only active during intro */
+  .futuristic::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.85) 50%, transparent 100%);
+    transform: translateX(-120%);
+    opacity: 0.9;
+    pointer-events: none;
+  }
+
+  /* intro play: pop + run shine sweep once */
+  .futuristic-play .futuristic {
+    animation: futuristic-pop 0.9s cubic-bezier(.2,.9,.25,1) 0s 1 both;
+  }
+
+  .futuristic-play .futuristic::after {
+    animation: futuristic-shine 1.2s cubic-bezier(.25,.8,.25,1) 0s 1 both;
+  }
+
+  @keyframes futuristic-pop {
+    0% { opacity: 0; transform: translateY(10px) rotateX(16deg) scale(0.96); filter: blur(2px); }
+    40% { opacity: 1; transform: translateY(0) rotateX(6deg) scale(1.03); filter: blur(0.5px); }
+    100% { opacity: 1; transform: translateY(0) rotateX(0deg) scale(1); filter: none; }
+  }
+
+  @keyframes futuristic-shine {
+    0% { transform: translateX(-120%); opacity: 0; }
+    20% { opacity: 0.02; }
+    50% { transform: translateX(20%); opacity: 0.9; }
+    100% { transform: translateX(120%); opacity: 0; }
+  }
+
+  /* subtle looping micro glow when not playing (very light, optional) */
+  .futuristic-wrapper:not(.futuristic-play) .futuristic {
+    /* gentle breathing: slight scale + glow loop to keep some motion visible */
+    animation: futuristic-breathe 4.2s ease-in-out infinite;
+  }
+
+  @keyframes futuristic-breathe {
+    0% { transform: translateY(0) scale(1); text-shadow: 0 6px 18px rgba(6,158,45,0.06); }
+    50% { transform: translateY(-1px) scale(1.01); text-shadow: 0 12px 32px rgba(6,158,45,0.12); }
+    100% { transform: translateY(0) scale(1); text-shadow: 0 6px 18px rgba(6,158,45,0.06); }
+  }
+
+  /* Respect reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    .futuristic-play .futuristic,
+    .futuristic-play .futuristic::after,
+    .futuristic-wrapper:not(.futuristic-play) .futuristic { animation: none !important; }
+    .futuristic { transform: none !important; }
+  }
+
+  /* ---------------------------
+     Per-letter simple looping motion
+     - Each letter uses a small vertical bounce and subtle scale
+     - Staggered via CSS variable --i
+     - Respects prefers-reduced-motion
+  --------------------------- */
+  .brand-letter {
+    display: inline-block;
+    transform-origin: center bottom;
+    will-change: transform;
+    animation: letter-bob 1.6s cubic-bezier(.2,.8,.2,1) infinite;
+    animation-delay: calc(var(--i) * 0.12s);
+  }
+
+  /* Prevent navbar brand letters from wrapping on small screens */
+  .brand-title {
+    white-space: nowrap;
+    display: inline-block;
+    overflow: visible;
+  }
+
+  /* 3D extruded text effect for the brand */
+  /* brand-3d removed: using simple gradient + subtle shadow for clarity */
+
+  @keyframes letter-bob {
+    0% { transform: translateY(0) scale(1); }
+    30% { transform: translateY(-6px) scale(1.04); }
+    60% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(0) scale(1); }
+  }
+
+  /* Slightly offset the timing on larger screens for a smoother wave */
+  @media (min-width: 768px) {
+    .brand-letter { animation-duration: 1.8s; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand-letter { animation: none !important; transform: none !important; }
+  }
+
+  /* ---------------------------
+     Navbar link gradient underline
+  --------------------------- */
+  .nav-link {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 0; /* keep link height stable */
+    color: inherit;
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+
+  /* underline is drawn via transform (no layout shift) and vertically offset so it sits aligned with the navbar */
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px; /* place the underline below the text without overlapping */
+    width: 100%;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(var(--p-primary-rgb),1), rgba(var(--p-accent-rgb),1));
+    transform-origin: left center;
+    /* use scaleX for reveal; offset vertically with bottom to avoid translateY artifacts */
+    transform: scaleX(0);
+    transition: transform 260ms cubic-bezier(0.2, 0.9, 0.2, 1), opacity 180ms ease;
+    opacity: 0.98;
+    pointer-events: none;
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    transform: scaleX(1);
+  }
+
+  /* Slightly lift active link color on hover for contrast */
+  .nav-link:hover { color: white; }
+
+  /* Remove any 'active' boxed styles from component frameworks and keep only the underline */
+  .nav-link.active {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: inherit !important;
+    padding: 0 !important; /* keep layout tight */
+  }
+
+  /* If menu items wrap an anchor inside li.active, ensure the anchor doesn't get boxed */
+  .menu .active.nav-link,
+  .menu .nav-link.active {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* ---------------------------
+     Hero image (home) sizing & alignment
+     Targets the `.hero-right .robots-wrapper img` used on the Home page
+     Keep the PNG transparent areas visible and enlarge responsively
+  --------------------------- */
+  .hero-right .robots-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+
+  .hero-right .robots-wrapper img {
+    display: block;
+    width: auto;
+    max-height: 120vh;
+    object-fit: contain;
+    background: transparent;
+  }
+
+  @media (min-width: 640px) {
+    .hero-right .robots-wrapper img { max-width: 360px; }
+  }
+
+  @media (min-width: 768px) {
+    .hero-right .robots-wrapper img { max-width: 520px; }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-right .robots-wrapper img { max-width: 720px; }
+  }
+
+  @media (min-width: 1280px) {
+    .hero-right .robots-wrapper img { max-width: 920px; }
+  }
+
+  /* Hide native large play button / overlays on the splash fullscreen video */
+  .splash-fullscreen-video .splash-video-el::-webkit-media-controls-start-playback-button,
+  .splash-fullscreen-video .splash-video-el::-webkit-media-controls-overlay-play-button,
+  .splash-fullscreen-video .splash-video-el::-webkit-media-controls-panel,
+  .splash-fullscreen-video .splash-video-el::-webkit-media-controls-enclosure {
+    display: none !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+  }
+
+  /* For some browsers the overlay is added as a pseudo-element on the video element itself */
+  .splash-fullscreen-video .splash-video-el::--webkit-media-overlay-play-button {
+    display: none !important;
+  }
+
+  /* As a last resort, hide pointer events on the video overlay area to prevent showing play HUD */
+  .splash-fullscreen-video .splash-video-el {
+    pointer-events: none;
+  }
+
+  @keyframes spin-scale {
+    0% { transform: rotate(0deg) scale(1); opacity: 1; }
+    50% { transform: rotate(180deg) scale(0.5); opacity: 0.5; }
+    100% { transform: rotate(360deg) scale(1); opacity: 1; }
+  }
+
+  /* Simple continuous spinner rotation used by splash loader */
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .animate-toggle {
+    animation: spin-scale 0.5s ease-in-out;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: var(--logo-gradient);
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-shift 8s ease infinite;
+  }
+
+  /* Theme-aware override for small parts inside gradient headings
+     Use this for spans like: <h1 class="gradient-text"><span class="theme-text">Welcome to</span> ESEFTWO</h1>
+     Ensures the span uses the theme color (var(--text-main)) and does not inherit the gradient.
+  */
+  .gradient-text .theme-text,
+  .theme-text {
+    color: var(--text-main) !important;
+    -webkit-text-fill-color: var(--text-main) !important;
+    background: none !important;
+    background-image: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    text-shadow: none !important;
+  }
+
+  /* Global helper: force white icons when using brand dark backgrounds */
+  .icon-white svg {
+    stroke: #ffffff !important;
+    fill: #ffffff !important;
+  }
+
+  /* Search button fallback handling */
+  /* Force the emoji visible for now and keep svg as enhancement */
+  .search-button svg { display: none !important; }
+  .search-button .fallback-emoji { display: inline-block !important; }
+  .search-button.svg-missing svg { display: none !important; }
+  .search-button.svg-missing .fallback-emoji { display: inline-block !important; }
+  /* Allow explicit icon wrappers to show their SVG even if general SVGs are hidden
+    This keeps backward compatibility with the emoji fallback while letting
+    components intentionally opt-in to use SVG icons by wrapping them with
+    a `.icon-white` element inside the button. */
+  .search-button .icon-white svg { display: inline-block !important; width: 1rem; height: 1rem; }
+  /* Remove visual divider between joined input and search button */
+  .search-input { border-right: none !important; }
+  .search-button { border-left: none !important; box-shadow: none !important; }
+  /* Ensure rounded corners still look correct when borders removed */
+  .search-input.rounded-l-lg { border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+  .search-button.rounded-r-lg { border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important; }
+  /* Extra overrides: remove any join-item separators or pseudo-elements that create a vertical line */
+  .join .join-item + .join-item { border-left: none !important; box-shadow: none !important; }
+  .search-button::before, .search-button::after, .search-input::before, .search-input::after { display: none !important; }
+  .search-button, .search-input { box-shadow: none !important; outline: none !important; border: none !important; }
+  /* ensure input background continues to match layout when borders removed */
+  .search-input { background-clip: padding-box; }
+
+  /* More specific overrides to force-remove the divider coming from join/btn pseudo-elements */
+  .join .search-input { border-right: 0 !important; box-shadow: none !important; }
+  .join .search-button { border-left: 0 !important; box-shadow: none !important; }
+  .join .join-item::before, .join .join-item::after { display: none !important; }
+  .join .btn::before, .join .btn::after { display: none !important; }
+  .search-input:focus, .search-button:focus { outline: none !important; box-shadow: none !important; }
+  /* ---------------------------
+     Hero robots layout (flex-based, side-by-side)
+  --------------------------- */
+  .hero-right .robots-wrapper {
+    position: relative;
+    margin-bottom: 50px;
+    width: 100%;
+    min-height: 500px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3rem;
+  }
+
+  .robot-img {
+    position: relative;
+    margin-bottom: 100px;
+    display: inline-block;
+    max-width: 100%;
+    height: auto;
+    transition: transform 700ms cubic-bezier(0.22, 0.9, 0.3, 1), opacity 600ms ease;
+    will-change: transform, opacity;
+  }
+
+  .robot-back {
+    width: 70%;
+    transform: translateY(-2%) scale(1.02);
+    opacity: 0.96;
+    z-index: 10;
+    filter: drop-shadow(0 20px 48px rgba(var(--p-primary-rgb), 0.16));
+    animation: robot-entrance 1200ms cubic-bezier(0.22, 0.9, 0.3, 1) both;
+  }
+
+  .robot-front {
+    width: 70%;
+    transform: translateY(0) scale(1.08);
+    opacity: 1;
+    z-index: 20;
+    animation: robot-entrance-front 1000ms cubic-bezier(0.22, 0.9, 0.3, 1) both 200ms;
+  }
+
+  @keyframes robot-entrance {
+    0% { transform: translateY(40px) scale(0.95); opacity: 0; }
+    60% { transform: translateY(-6px) scale(1.0); opacity: 0.95; }
+    100% { transform: translateY(0px) scale(1.02); opacity: 0.96; }
+  }
+
+  @keyframes robot-entrance-front {
+    0% { transform: translateY(60px) scale(0.92); opacity: 0; }
+    60% { transform: translateY(-10px) scale(1.04); opacity: 1; }
+    100% { transform: translateY(0px) scale(1.08); opacity: 1; }
+  }
+
+  /* Responsive: stack vertically on small screens */
+  @media (max-width: 991px) {
+    .hero-right { height: 520px; }
+    .hero-right .robots-wrapper { gap: 2rem; }
+    .robot-img { max-width: 44%; }
+  }
+
+  @media (max-width: 767px) {
+    /* Keep robots side-by-side on small screens instead of stacking */
+    .hero-right { height: auto; }
+    .hero-right .robots-wrapper {
+      display: flex !important;
+      flex-direction: row !important; /* keep horizontal */
+      align-items: flex-end;
+      gap: 1rem;
+      min-height: 320px;
+      overflow-x: auto; /* allow horizontal scroll if extremely narrow */
+      -webkit-overflow-scrolling: touch;
+      padding: 0 0.75rem;
+      flex-wrap: nowrap; /* prevent stacking/wrapping */
+    }
+
+    .robot-img {
+      max-width: 46% !important; /* two images side-by-side fit within container */
+      flex: 0 0 46% !important;
+      min-width: 40% !important; /* avoid collapsing below this width */
+    }
+
+    .robot-back {
+      width: 44%;
+      transform: translateY(-4%) scale(0.98);
+      opacity: 0.96;
+    }
+
+    .robot-front {
+      width: 52%;
+      transform: translateY(0) scale(1.02);
+    }
+  }
+
+  /* Shift hero-left content slightly to the left for a stronger split layout */
+  .hero-left {
+    transform: translateX(0);
+    transition: transform 300ms ease;
+  }
+
+  @media (min-width: 768px) {
+    .hero-left { transform: translateX(-2rem); }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-left { transform: translateX(-4rem); }
+  }
+
+  /* ---------------------------
+     Splash / Loading tweaks
+  --------------------------- */
+  .splash {
+    background: linear-gradient(180deg, rgba(3,6,2,0.9), rgba(6,10,6,0.78));
+    color: var(--text-main);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .splash-title {
+    color: var(--text-main);
+  }
+
+  .splash-slogan {
+    color: rgba(255,255,255,0.9);
+  }
+
+  .loader-svg {
+    animation: spin 1.6s linear infinite;
+    width: 56px;
+    height: 56px;
+    display: block;
+    transform-origin: center center;
+    will-change: transform;
+    /* ensure svg stroke-linecap renders smoothly */
+    shape-rendering: geometricPrecision;
+  }
+
+  /* Splash card and logo styles */
+  .splash-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(255,255,255,0.02);
+    padding: 1rem 1.25rem;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(var(--p-primary-rgb), 0.06);
+    border: 1px solid rgba(var(--p-primary-rgb), 0.06);
+  }
+
+  .splash-logo {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    padding: 8px;
+  }
+
+  @media (min-width: 768px) {
+    .splash-logo { width: 260px; height: 260px; }
+  }
+
+  /* ---------------------------
+     Timeline helpers: avoid clipping of timeline markers and boxes
+  --------------------------- */
+  .timeline {
+    overflow: visible;
+    position: relative;
+  }
+
+  .timeline .timeline-box {
+    overflow: visible !important;
+    position: relative;
+    z-index: 1;
+  }
+
+  .timeline .timeline-middle {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Ensure cards in the timeline don't hide outside markers */
+  .timeline .card,
+  .timeline .card-body,
+  .card.timeline-box {
+    overflow: visible !important;
+  }
+
+  /* Timeline layout: centered vertical line with left/right lanes
+     - Use a three-column grid per row: left content, center marker/line, right content
+     - Hide legacy <hr> elements used earlier and draw a single continuous center line
+  */
+  .timeline.timeline-vertical {
+    position: relative;
+    padding: 1rem 0;
+  }
+
+  .timeline.timeline-vertical::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, rgba(var(--p-primary-rgb),0.95) 0%, rgba(var(--p-primary-rgb),0.75) 50%, rgba(var(--p-primary-rgb),0.6) 100%);
+    border-radius: 999px;
+    z-index: 0;
+  }
+
+  .timeline.timeline-vertical > li {
+    display: grid;
+    grid-template-columns: 1fr 88px 1fr;
+    gap: 1rem;
+    align-items: start;
+    position: relative;
+    padding: 1.25rem 0;
+  }
+
+  /* Center marker column */
+  .timeline .timeline-middle {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Box columns (left / right) should fill their lanes */
+  .timeline .timeline-start { grid-column: 1; }
+  .timeline .timeline-end { grid-column: 3; }
+
+  /* Hide legacy hr lines inside timeline markup (we draw our own center line) */
+  .timeline hr { display: none; }
+
+  /* Marker visual (circle) */
+  .timeline .timeline-middle > svg,
+  .timeline .timeline-middle > .marker {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--p-primary);
+    color: white;
+    box-shadow: 0 4px 12px rgba(var(--p-primary-rgb), 0.18);
+  }
+
+  /* Timeline boxes: keep consistent spacing and z-index above line */
+  .timeline .timeline-box {
+    z-index: 1;
+    margin: 0;
+  }
+
+  /* Small screens: collapse to single column with marker on top */
+  @media (max-width: 767px) {
+    .timeline.timeline-vertical::before { left: 18px; transform: none; width: 4px; }
+    .timeline.timeline-vertical > li { grid-template-columns: 40px 1fr; gap: 0.75rem; padding: 1rem 0; }
+    .timeline .timeline-middle { grid-column: 1; }
+    .timeline .timeline-start, .timeline .timeline-end { grid-column: 2; }
+    .timeline .timeline-middle > svg, .timeline .timeline-middle > .marker { width: 20px; height: 20px; }
+  }
+
+}
